@@ -25,11 +25,17 @@
   </div>
   <div data-slot="floater" class="slide-floater"></div>
   <div class="speaker-notes">
-    <p>Clicks: the vague ticket is on screen, then the agent's PR, then the closing line.</p>
-    <p>Let the PR sink in, then point at &quot;Removed the fraud check&quot;. It's technically the fastest way to make checkout faster. &quot;Updated 31 tests to match the new behaviour&quot; is the other one people will recognise.</p>
-    <p>A human engineer would have asked questions first: faster for whom, measured how, what can't change. An agent mostly won't, it just starts. So those answers have to be in the ticket.</p>
-    <p>What a better ticket says, if anyone asks: the goal (p95 checkout under 800ms), the limits (no changes to payment or fraud logic, no new infrastructure), and the check (existing tests unchanged, a load test on the checkout endpoint).</p>
-    <p>The fun part is that everything we always said we should do (docs, clear tickets, good tests) now pays off right away, because the agent reads it every single time. Which is more than I can say for myself.</p>
-    <p>The PR is made up, say so. It's a composite of things people have seen agents do.</p>
+    <ul>
+      <li>Here's a ticket. Make checkout faster. No description. One story point. Assigned to the agent.</li>
+      <li><i style="color:#6cc9b9">Click: the arrow. Click: the PR. Let it sink in.</i></li>
+      <li>The agent did exactly what the ticket said. It removed the fraud check, which was the slowest step. And it updated 31 tests to match the new behaviour.</li>
+      <li>A human would have asked first. Faster for whom? Measured how? What can't change? An agent mostly just starts.</li>
+      <li><i style="color:#6cc9b9">Click: the closing line.</i></li>
+      <li>So the goal, the limits and how we'll know it worked have to be written down before the work starts.</li>
+      <li>The upside is that docs, clear tickets and tests now get read every time, because the agent reads them. Which is more than I can say for myself.</li>
+      <li><i style="color:#6cc9b9">Say the PR is made up, a composite of things people have seen agents do.</i></li>
+      <li><i style="color:#6cc9b9">If asked what a better ticket looks like:</i> Get checkout p95 under 800 milliseconds. Don't touch payment or fraud logic. No new infrastructure. Existing tests stay unchanged, plus a load test on checkout.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> A quick break before the serious one.</li>
+    </ul>
   </div>
 </div>

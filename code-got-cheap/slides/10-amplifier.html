@@ -16,11 +16,16 @@
   </div>
   <div data-slot="floater" class="slide-floater"><span class="src"><a href="https://dora.dev/research/2025/dora-report/">DORA 2025 report</a> · <a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">announcement</a> · <a href="https://getdx.com/news/dx-releases-q2-2026-state-of-ai-impact-in-engineering-report/">DX Q2 2026</a></span></div>
   <div class="speaker-notes">
-    <p>DORA's 2025 State of AI-assisted Software Development report, nearly 5,000 respondents plus 100+ hours of interviews. 90% use AI at work, more than 80% believe it increased their productivity (a belief, not a measurement), and 30% have little or no trust in AI-generated code. AI adoption has a positive relationship with throughput and product performance, and a negative one with delivery stability.</p>
-    <p>DORA hasn't published a 2026 State of AI report yet, so 2025 is still the latest. DX Q2 2026 (500+ orgs, Jul 2026): AI-generated code is 52.7% of all code, median PRs per engineer per week went from 1.42 to 1.94 (+37%), and change confidence fell 6.1%.</p>
-    <p>Their headline is that AI is an amplifier, magnifying an organisation's existing strengths and weaknesses, and that the biggest returns come from the surrounding system (platform quality, clear workflows, team alignment) more than from which tool you picked.</p>
-    <p>Does architecture still matter if code is cheap to rewrite? I think it matters more. A rewrite needs someone who knows what the code should do, and the band-aids hide that. The agent also reads the existing code as its instructions, so a messy pattern gets copied into every new feature.</p>
-    <p>Data to back it up, if asked: GitClear 2026 (623M changes, 2023 to 2026) found duplicated code blocks up 81% over 2023, and moved or refactored lines fell from 21% of changes in 2022 to 3.8% so far in 2026. https://www.gitclear.com/write_only_mode_ai_research</p>
-    <p>Joke if it fits: &quot;If your deploy process was held together with duct tape, it's now held together with duct tape at ten times the speed.&quot;</p>
+    <ul>
+      <li>DORA asked about 5,000 people. 90% use AI at work. Over 80% believe it made them more productive. That's a belief, not a measurement.</li>
+      <li>More AI adoption went with more throughput and less stability. DX saw the same thing this year: PRs per engineer up 37%, confidence in each change down 6%.</li>
+      <li>Their headline is that AI is an amplifier. A good system gets better, faster. A messy one gets messier, faster.</li>
+      <li><i style="color:#6cc9b9">Click: story box. Last of the three.</i></li>
+      <li>The agent copies the nearest pattern. That includes our band-aids.</li>
+      <li>If your deploy process was held together with duct tape, it's now held together with duct tape at ten times the speed.</li>
+      <li><i style="color:#6cc9b9">If asked "does architecture matter if code is cheap to rewrite?":</i> More than before. A rewrite needs someone who knows what the code should do. And the agent reads the existing code as its instructions.</li>
+      <li><i style="color:#6cc9b9">If asked for data:</i> GitClear looked at 623 million changes. Duplicated code blocks are up 81% since 2023. Refactoring dropped from 21% of changes in 2022 to under 4% this year.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> So what does this do to a team, day to day?</li>
+    </ul>
   </div>
 </div>

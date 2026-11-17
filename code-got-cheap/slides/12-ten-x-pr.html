@@ -45,12 +45,19 @@
   </div>
   <div data-slot="floater" class="slide-floater"><span class="src"><a href="https://faros.ai/blog/ai-acceleration-whiplash-takeaways">Faros AI, Apr 2026</a> · <a href="https://linearb.io/resources/engineering-benchmarks-report">LinearB 2026 benchmarks</a></span></div>
   <div class="speaker-notes">
-    <p>Two clicks: the 2026 commit, then the Orosz quote. Read &quot;fixed login&quot; deadpan first, then reveal the 2026 one and let people read it. The flat white and the 63 files are the two laughs.</p>
-    <p>The point under the joke: the commit message got a lot better, which is real progress. The diff also got 1,000 times bigger, and a reviewer still has to read it. Big diffs tend to get skimmed and approved with an &quot;LGTM&quot;.</p>
-    <p>Everyone has seen this PR. Many of us have opened this PR. I have opened this PR.</p>
-    <p>Data: Faros AI &quot;Acceleration Whiplash&quot; (Apr 2026), comparing each org's low- and high-AI periods: median time to first review +156.6%, median time in review +441.5%, while task throughput per developer rose 33.7%. LinearB 2026 benchmarks (8.1M PRs): AI PRs wait 4.6× longer before review but are reviewed 2× faster once picked up. Both are vendors, so say &quot;vendor data&quot; if asked.</p>
-    <p>Armin Ronacher said the same thing in February: &quot;Historically, writing code was slower than reviewing code.&quot; … &quot;I was the bottleneck all along.&quot;</p>
-    <p>Practical bits for teams: keep PRs small even when the agent can make them big, ask the author (human or agent) to explain the change, and lean on tests and CI to do the boring checks so humans review intent and design.</p>
-    <p>Line to land: &quot;When you plan the work, plan for the reviewer's time too.&quot;</p>
+    <ul>
+      <li><i style="color:#6cc9b9">Read "fixed login" deadpan.</i></li>
+      <li>2019. Fixed login. One file, three lines.</li>
+      <li><i style="color:#6cc9b9">Click: the 2026 commit. Let them read it. Wait for the flat white and the 63 files.</i></li>
+      <li>Everyone has seen this PR. Many of us have opened this PR. I have opened this PR.</li>
+      <li>The commit message got much better. That's real progress. The diff also got huge, and somebody still has to read it. Big diffs get skimmed, and then LGTM.</li>
+      <li>With high AI adoption, median time in review went up 441%. AI PRs wait 4.6 times longer before anyone picks them up.</li>
+      <li><i style="color:#6cc9b9">Click: the Orosz quote. Read it.</i></li>
+      <li>Armin Ronacher said the same thing in February: I was the bottleneck all along.</li>
+      <li>So keep PRs small, even when the agent can make them big. Ask the author to explain the change, human or agent. Let CI do the boring checks.</li>
+      <li>When you plan the work, plan for the reviewer's time too.</li>
+      <li><i style="color:#6cc9b9">If asked about the data:</i> Faros AI and LinearB, both vendors. LinearB looked at 8.1 million PRs. AI PRs wait longer, then get reviewed twice as fast once picked up.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> Big PRs raise a harder question. Who owns this code?</li>
+    </ul>
   </div>
 </div>

@@ -50,11 +50,19 @@
   </div>
   <div data-slot="floater" class="slide-floater"><p class="footnote step">Rule of thumb: if you can't explain it, don't merge it.</p><span class="src"><a href="https://www.anthropic.com/research/AI-assistance-coding-skills">Anthropic, Jan 2026</a></span></div>
   <div class="speaker-notes">
-    <p>Four clicks: the git blame half, the 2am half, why it feels like nobody, then the rule of thumb.</p>
-    <p>The study: Anthropic, &quot;How AI assistance impacts the formation of coding skills&quot; (Jan 29 2026). 52 mostly junior engineers learned Trio, a Python library new to all of them. The AI group averaged 50% on the comprehension quiz afterwards, the hand-coding group 67% (p = 0.01). The AI group was only about two minutes faster, and that wasn't significant. The biggest gap was on debugging questions, which is exactly what you need at 2am.</p>
-    <p>The nuance worth saying out loud: how people used AI mattered more than whether they did. People who used it to ask questions and get explanations scored 65% or more. People who handed it the writing and debugging scored under 40%.</p>
-    <p>On the left, give them a second to read the &quot;TODO: why 0.37?&quot; line. Everyone has merged a magic number they didn't choose.</p>
-    <p>The ownership question. When nobody really wrote it, does anybody really understand it? This shows up at 2am in an incident, when the code that broke is code no human on the team has a mental model of.</p>
-    <p>What good teams do: the person who merges owns it, full stop. &quot;The AI wrote it&quot; is never an answer in a postmortem, any more than &quot;Stack Overflow wrote it&quot; was.</p>
+    <ul>
+      <li><i style="color:#6cc9b9">Click: the git blame side. Pause on "TODO: why 0.37?".</i></li>
+      <li>git blame says you wrote this. Everyone has merged a magic number they didn't choose.</li>
+      <li><i style="color:#6cc9b9">Click: the memory side.</i></li>
+      <li>Your memory says you didn't.</li>
+      <li><i style="color:#6cc9b9">Click: "Nobody?"</i></li>
+      <li>An agent wrote it, and you approved a 400-line diff at 5pm. When nobody really wrote it, does anybody understand it? You find out at 2am in an incident.</li>
+      <li>Anthropic ran a trial on this. Developers who let AI write the code scored 50% on a quiz about it. The ones who wrote it by hand scored 67%. The biggest gap was on debugging.</li>
+      <li>How people used it mattered more than whether they did. The ones who used AI to ask questions kept their understanding.</li>
+      <li><i style="color:#6cc9b9">Click: the rule of thumb.</i></li>
+      <li>If you can't explain it, don't merge it. Whoever merges it owns it. "The AI wrote it" is never a postmortem answer, any more than "Stack Overflow wrote it" was.</li>
+      <li><i style="color:#6cc9b9">If asked about the study:</i> 52 mostly junior engineers learning a new Python library. The AI group was only about two minutes faster. Asking questions kept scores at 65% or more. Handing over the writing dropped them under 40%.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> Ownership starts before any code exists. It starts at the ticket.</li>
+    </ul>
   </div>
 </div>
