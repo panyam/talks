@@ -56,9 +56,10 @@ https://www.gitclear.com/write_only_mode_ai_research
 
 ## Hiring
 - Indeed Hiring Lab [P]: software postings +~15% since late Feb 2025 while all postings −7%; ~27.5% below pre-pandemic (Jul); index ~78 (Oct 22); 71% of the increase from senior roles, 37% from roles with AI in the title; AI-related postings 7.3% of all postings; Q1 2026 software postings 69.3% senior, 4.5% entry-level. https://hiringlab.indeed.com/2026/07/08/ai-and-job-postings-from-destruction-to-creation/ · https://hiringlab.indeed.com/2026/10/22/us-labor-market-snapshot-october-2026/ · https://hiringlab.indeed.com/2026/07/23/the-labor-market-is-tilting-toward-seniority/
+- Indeed Q3 2026 tech update (Nov 12) [P]: software dev postings −19.2% vs Feb 2020 and +23.8% YoY, data to Oct 23 2026. https://hiringlab.indeed.com/2026/11/12/2026-q3-us-tech-labor-market-update/
 - SignalFire 2026 (Jun 22) [P]: new-grad hiring down ~65% at Tech Majors, ~76% at early-stage startups vs 2019; engineering hiring down only 11% at Tech Majors, up 7% at startups; ~12 engineers per EM (was 10). https://signalfire.com/blog/signalfire-state-of-talent-report-2026
 - Stanford "Canaries" (rev. Aug 12 2026) [P]: 22–25 year olds in highly AI-exposed occupations ~19% below counterfactual; "No Widespread Displacement" in the title. https://digitaleconomy.stanford.edu/news/canariesaug26/
-- layoffs.fyi [P]: 2026 135,246 at 332 companies; 2025 122,606; 2024 152,922; 2023 265,660.
+- layoffs.fyi [P]: 2026 149,050 at 361 companies (Nov 17; was 135,246 at 332 on Oct 21); 2025 122,606; 2024 152,922; 2023 265,660.
 - Greenhouse Hire Standard (Mar 2026) [P, via greenhouse.com/llms.txt]: ~115 (2022) → 244 (2025) applications per job; applications per recruiter +411.8%; recruiter teams −55.6%. Regional pages disagree on the per-recruiter figure.
 - Interviews: Canva expects AI use (primary, Jun 2025, https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews). Google Gemini code-comprehension rounds H2 2026, Meta AI-enabled round (testing), Amazon ban: all press-reported [S].
 - Google: 75% of new code "AI-generated and approved by engineers" (Pichai, Apr 2026) [snippet only].

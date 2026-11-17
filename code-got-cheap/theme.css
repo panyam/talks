@@ -130,7 +130,7 @@
 .term .who { color: #f0a500; font-weight: 700; }
 .owner-art { width: 100%; height: auto; max-height: 190px; display: block; }
 .owner-art .ink { fill: none; stroke: var(--slyds-fg); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.owner-art .thin { stroke-width: 1.5; opacity: .7; }
+.owner-art .thin { stroke-width: 1.5; opacity: .45; }
 .owner-art .fill-paper { fill: var(--slyds-bg); }
 .owner-art .fill-screen { fill: #1e2329; }
 .owner-art .code-line { stroke: #7ee787; stroke-width: 3; stroke-linecap: round; opacity: .8; }
@@ -254,7 +254,7 @@
 .measure .phase-box h3 { margin-top: 6px; }
 .icon-art { width: 100%; height: auto; max-height: 130px; display: block; margin-bottom: 4px; }
 .icon-art .ink { fill: none; stroke: var(--slyds-fg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.icon-art .thin { stroke-width: 1.5; opacity: .7; }
+.icon-art .thin { stroke-width: 1.5; opacity: .45; }
 .icon-art .fill-paper { fill: var(--slyds-bg); }
 .icon-art .fill-snail { fill: #b5d6b2; }
 .icon-art .fill-shell { fill: #e8c07d; }
@@ -281,7 +281,7 @@
 .icon-art .fill-apply { fill: #2f80ed; }
 .icon-art .fill-ai { fill: #7b61ff; opacity: .85; }
 .icon-art .glass { fill: rgba(255,255,255,.35); }
-.icon-art .code-ln.lite { stroke: #7ee787; opacity: .7; }
+.icon-art .code-ln.lite { stroke: #7ee787; opacity: .45; }
 .icon-art .underline { stroke: #c0392b; stroke-width: 2.5; fill: none; stroke-linecap: round; }
 .icon-art .cobweb { fill: none; stroke: var(--slyds-fg); stroke-width: 1; opacity: .45; }
 .icon-art .tag.left, .icon-art .row { text-anchor: start; }
@@ -293,7 +293,7 @@
 .icon-art .spark { font-size: 18px; }
 .icon-art .apply-txt { font-size: 14px; font-weight: 800; fill: #fff; }
 .icon-art .count { font-size: 18px; font-weight: 900; fill: #c0392b; }
-.icon-art .wb { font-size: 16px; font-family: var(--slyds-code-font); opacity: .55; }
+.icon-art .wb { font-size: 16px; font-family: var(--slyds-code-font); opacity: .75; background: rgba(0,0,0,.25); }
 .icon-art .ai-txt { font-size: 11px; font-weight: 700; fill: #fff; }
 .slide .loop-step { color: var(--slyds-fg); }
 .slide .loop-step:last-child .icon-art .ink { stroke: #fff; }
@@ -307,7 +307,7 @@
 .transcript { display: flex; flex-direction: column; gap: 8px; }
 .tx-row { display: grid; grid-template-columns: 1fr 260px; gap: 16px; align-items: center; }
 .tx-msg { border-radius: 14px; padding: 8px 14px; font-size: 0.95em; line-height: 1.35; max-width: 92%; }
-.tx-msg .who { display: inline-block; font-weight: 800; font-size: 0.75em; text-transform: uppercase; letter-spacing: .06em; margin-right: 10px; opacity: .7; }
+.tx-msg .who { display: inline-block; font-weight: 800; font-size: 0.75em; text-transform: uppercase; letter-spacing: .06em; margin-right: 10px; opacity: .45; }
 .tx-msg.you { background: var(--slyds-bg-highlight); border: 1px solid color-mix(in srgb, var(--slyds-accent1) 30%, transparent); }
 .tx-msg.ai { background: color-mix(in srgb, #7b61ff 14%, transparent); border: 1px solid color-mix(in srgb, #7b61ff 35%, transparent); margin-left: 40px; font-style: italic; }
 .tx-tag { font-weight: 700; font-size: 0.9em; color: #2e8b57; display: flex; align-items: center; gap: 8px; }
@@ -353,7 +353,7 @@
 .stat-tip { font-size: 0.92em; opacity: .85; }
 .stat-row.retired .stat-name, .stat-row.retired .stat-tip { opacity: .35; }
 .stat-row.retired .bar { opacity: .25; border-style: dashed; }
-.stat-row.retired.shown .stat-name { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: #c0392b; opacity: .7; }
+.stat-row.retired.shown .stat-name { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: #c0392b; opacity: .45; }
 .stat-row.retired.shown .stat-tip { opacity: 1; color: #c0392b; font-weight: 700; font-style: italic; }
 
 /* Slide 32: postcards */
@@ -402,3 +402,33 @@
 .fp-check, .fp-review { margin-top: 12px; color: var(--slyds-title-fg); }
 .fp-review b { color: var(--slyds-accent3); }
 .slide p.fp-thanks { text-align: center; font-size: 1.5em; font-style: italic; margin-top: 30px; color: var(--slyds-title-fg); opacity: .85; }
+
+/* Slide 1: title. Title on the left, a "Code Mart" receipt on the right. Title and section slides share a soft glow and dot grid. */
+.slide.title-slide, .slide.section-slide {
+  background: radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 1.5px) 0 0 / 26px 26px,
+              radial-gradient(ellipse 60% 70% at 30% 40%, color-mix(in srgb, var(--slyds-accent3) 16%, transparent), transparent 70%),
+              var(--slyds-title-bg); }
+.slide.title-slide { justify-content: center; align-items: center; overflow: hidden; }
+.title-split { display: grid; grid-template-columns: 1.35fr 1fr; gap: 50px; align-items: center; width: 100%; max-width: 1150px; }
+.title-split .title-wrap { text-align: left; }
+.title-wrap { position: relative; z-index: 1; max-width: 1000px; }
+.slide.title-slide h1 { font-size: 5.6em; line-height: 1; margin: 0 0 30px; letter-spacing: -0.02em; }
+.title-slide .cheap { position: relative; color: var(--slyds-accent3); }
+.slide.title-slide p[data-slot="subtitle"] { font-size: 1.6em; line-height: 1.35; padding-top: 24px; border-top: 2px solid rgba(255,255,255,.25); }
+.receipt { width: 100%; max-height: 72vh; transform: rotate(2deg); filter: drop-shadow(0 18px 30px rgba(0,0,0,.35)); }
+.receipt .r-paper { fill: #f6f3ea; }
+.receipt text { font-family: var(--slyds-code-font); fill: #2b2b2b; }
+.receipt .r-shop { font-size: 26px; font-weight: 800; text-anchor: middle; letter-spacing: .12em; }
+.receipt .r-sub, .receipt .r-foot { font-size: 12px; text-anchor: middle; fill: #6b6b6b; }
+.receipt .r-item { font-size: 16px; }
+.receipt .r-r { text-anchor: end; }
+.receipt .r-b { font-weight: 800; }
+.receipt .r-dash { stroke: #9a9a9a; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.receipt .r-hl { fill: color-mix(in srgb, var(--slyds-accent3) 30%, #f6f3ea); }
+
+/* Section slides 5, 11, 18, 23, 30: shared backdrop with slide 1, plus faint topic line art kept to the edges. */
+.sec-art { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--slyds-title-fg); opacity: .3; pointer-events: none; }
+.section-slide .title-wrap { position: relative; z-index: 1; }
+.slide.section-slide { position: relative; overflow: hidden; }
+.slide.section-slide h1 { font-size: 5em; line-height: 1.05; margin: 0 0 24px; letter-spacing: -0.02em; }
+.slide.section-slide p[data-slot="subtitle"] { font-size: 1.6em; font-style: italic; opacity: .9; }
