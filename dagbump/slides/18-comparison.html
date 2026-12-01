@@ -1,0 +1,24 @@
+<div class="slide" data-layout="content">
+  <h1 data-slot="title">Side by side</h1>
+  <div data-slot="body">
+    <table class="grid">
+      <tr><th></th><th>bump2version</th><th>version-bump skill</th><th>Renovate</th><th class="us">dagbump</th></tr>
+      <tr><td>Scope</td><td>one repo</td><td>one repo</td><td>many repos, consumer side</td><td class="us">many repos as one graph</td></tr>
+      <tr><td>Picks the bump</td><td>you pass it</td><td>conventional commits</td><td>n/a</td><td class="us">agent or person, from the diffs</td></tr>
+      <tr><td>Edits</td><td>version strings</td><td>version files</td><td>dependency specs, lockfiles</td><td class="us">deps, version files, changelog</td></tr>
+      <tr><td>Tags and publishes</td><td>commits and tags</td><td>not stated</td><td>no</td><td class="us">tags, pushes or lands a PR, GitHub release, waits for npm and proxy</td></tr>
+      <tr><td>Release notes</td><td>no</td><td>not stated</td><td>quotes upstream notes</td><td class="us">written per unit</td></tr>
+      <tr><td>Dependency order</td><td>no</td><td>no</td><td>reacts after a release</td><td class="us">waves</td></tr>
+    </table>
+  </div>
+  <div data-slot="floater" class="slide-floater"><span class="src">From each project's own page; see Sources</span></div>
+  <div class="speaker-notes">
+    <ul>
+      <li>The two bumpers work inside one repo. They don't know about dependents.</li>
+      <li>Renovate works across many repos, but only on the consumer side. It notices a new release and opens a PR.</li>
+      <li>dagbump releases the producer, then updates its consumers, then releases them, in order.</li>
+      <li><i style="color:#6cc9b9">If asked about changesets or release-please:</i> those know a graph inside a monorepo. dagbump treats a set of separate repos like one monorepo.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> Renovate deserves a closer look, because it does a lot well.</li>
+    </ul>
+  </div>
+</div>

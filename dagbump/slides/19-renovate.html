@@ -1,0 +1,37 @@
+<div class="slide" data-layout="two-col">
+  <h1 data-slot="title">What to take from Renovate</h1>
+  <div class="layout-two-col">
+    <div class="col" data-slot="left">
+      <h3>Renovate does well</h3>
+      <ul>
+        <li>Works through PRs, so branch protection and required checks apply</li>
+        <li>A dependency dashboard issue in each repo</li>
+        <li>Shared presets: one config, many repos</li>
+        <li>Schedules, rate limits, automerge on green</li>
+        <li>Regex managers for any file with a version</li>
+        <li>GitLab, Bitbucket, Azure DevOps, Gitea</li>
+      </ul>
+    </div>
+    <div class="col" data-slot="right">
+      <h3>In dagbump</h3>
+      <ul>
+        <li><b>PR mode</b> (v0.3.0): commits go through a PR, it merges on green, then the tags go out</li>
+        <li><b>Dashboard</b> (v0.3.0): <code>dagbump status --post</code> keeps a pinned issue up to date</li>
+        <li><b>Presets</b> (next): <code>extends:</code> in <code>.dagbump.yaml</code></li>
+        <li><b>Division of work:</b> Renovate for third-party deps, dagbump for in-house edges</li>
+      </ul>
+    </div>
+  </div>
+  <div data-slot="floater" class="slide-floater"><span class="src"><a href="https://docs.renovatebot.com/">docs.renovatebot.com</a></span></div>
+  <div class="speaker-notes">
+    <ul>
+      <li>Renovate has years of polish on the consumer side. Several pieces carry over.</li>
+      <li>First, PRs. dagbump used to push straight to the default branch. That works for me. A company with branch protection needs a PR, a required check and a merge before the tag. Since v0.3.0, --pr or pr: true in .dagbump.yaml does that.</li>
+      <li>PR mode also runs tests before the tag. The commits go through a PR, so the repo's own CI runs before anything gets tagged.</li>
+      <li>Second, the dashboard. Renovate keeps one issue per repo listing pending updates. dagbump status computes the same thing across all repos, and --post writes it to one pinned issue. A nightly cron job keeps it current.</li>
+      <li>Third, presets. Renovate lets a hundred repos extend one config. .dagbump.yaml could do the same. That one is still an issue.</li>
+      <li>And the two tools can split the work. Renovate handles golang.org/x and React. dagbump handles the edges between my own repos. Renovate gets told to ignore those.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> Here's what's next for dagbump.</li>
+    </ul>
+  </div>
+</div>

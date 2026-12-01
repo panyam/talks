@@ -7,6 +7,7 @@ Each talk is a [slyds](https://github.com/panyam/slyds) deck in its own folder, 
 | Talk | Folder |
 | --- | --- |
 | Code Got Cheap: how AI-assisted coding is changing teams, metrics, hiring and careers | [`code-got-cheap/`](code-got-cheap/) |
+| dagbump: releasing a graph of repos in order, with an agent writing the notes | [`dagbump/`](dagbump/) |
 
 ## Working on a talk
 

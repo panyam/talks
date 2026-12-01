@@ -1,0 +1,23 @@
+<div class="slide" data-layout="content">
+  <h1 data-slot="title">One run, November 30</h1>
+  <div data-slot="body">
+    <div class="dash">
+      <div class="dash-tile"><span class="dash-num">23</span><span class="dash-lbl">releases</span></div>
+      <div class="dash-tile"><span class="dash-num">18</span><span class="dash-lbl">repos</span></div>
+      <div class="dash-tile"><span class="dash-num">108</span><span class="dash-lbl">git tags</span></div>
+      <div class="dash-tile"><span class="dash-num">3</span><span class="dash-lbl">apps updated</span></div>
+      <div class="dash-tile"><span class="dash-num">3</span><span class="dash-lbl">apps paused for ports</span></div>
+      <div class="dash-tile"><span class="dash-num">214</span><span class="dash-lbl">browser checks on notation, all green</span></div>
+    </div>
+  </div>
+  <div data-slot="floater" class="slide-floater"><span class="src">Counted from the plan files and <code>git ls-remote</code></span></div>
+  <div class="speaker-notes">
+    <ul>
+      <li>23 releases across 18 repos. That counts the follow-up patches. servicekit, tlex, massrelay and mcpkit each released twice, because a publish step failed the first time.</li>
+      <li>108 tags. Multi-module repos tag each Go module. mcpkit puts 25 tags on every release.</li>
+      <li>Three apps took the new versions: my blog, megh and notation. notation ran its full local CI after the update: 90 Go tests and 214 browser checks.</li>
+      <li>Three apps are paused because they need ports: excaliframe, leetcoach and lilbattle. I held a few others back on purpose.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> So how does this compare with the tools from the start?</li>
+    </ul>
+  </div>
+</div>

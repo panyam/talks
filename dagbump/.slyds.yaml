@@ -1,0 +1,47 @@
+theme: default
+title: dagbump
+slides:
+    - id: sl_13cfb4aa
+      file: 01-title.html
+    - id: sl_8b965a71
+      file: 22-closing.html
+    - id: sl_c7a75921
+      file: 02-cold-open.html
+    - id: sl_8c731828
+      file: 03-the-graph.html
+    - id: sl_7537cee2
+      file: 04-by-hand.html
+    - id: sl_8a5f4e91
+      file: 05-landscape.html
+    - id: sl_5005d029
+      file: 06-how-it-works.html
+    - id: sl_0571745a
+      file: 07-three-commands.html
+    - id: sl_931ec745
+      file: 08-plan-file.html
+    - id: sl_1fa748b2
+      file: 09-judges-and-acts.html
+    - id: sl_9c6c3450
+      file: 10-units-not-repos.html
+    - id: sl_b841172a
+      file: 11-refusals.html
+    - id: sl_5df39877
+      file: 13-real-upgrades.html
+    - id: sl_64d8dd5f
+      file: 14-caught.html
+    - id: sl_0ea8c45d
+      file: 15-war-stories.html
+    - id: sl_cf90e451
+      file: 16-tool-fixed-itself.html
+    - id: sl_5374ac12
+      file: 17-numbers.html
+    - id: sl_2c70b67a
+      file: 18-comparison.html
+    - id: sl_6b95407c
+      file: 19-renovate.html
+    - id: sl_bb58d728
+      file: 20-next.html
+    - id: sl_13eba6a7
+      file: 12-demo.html
+    - id: sl_050383a0
+      file: 21-sources.html

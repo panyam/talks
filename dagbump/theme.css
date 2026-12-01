@@ -1,0 +1,93 @@
+/* dagbump — Default theme
+   Structural overrides only. Colors/fonts come from themes/default.css variables. */
+
+/* Deck basics, shared with code-got-cheap. */
+.slideshow-container { font-size: 18px; }
+.slide > .slide-floater { inset: 0; }
+.slide .src { position: absolute; bottom: 14px; right: 24px; font-size: 0.65em; opacity: 0.55; }
+.slide .footnote { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 0.85em; opacity: 0.75; }
+.slide .src a, .slide .sources a { pointer-events: auto; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.step { opacity: 0; transform: translateY(16px); transition: opacity .4s ease, transform .4s ease; }
+.step.shown { opacity: 1; transform: none; }
+.slide .lead { font-size: 1.15em; margin-top: 20px; }
+.slide .quip { font-style: italic; opacity: 0.75; margin-top: 10px; }
+
+/* Title and section slides: dot grid and glow. */
+.slide.title-slide, .slide.section-slide {
+  background: radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 1.5px) 0 0 / 26px 26px,
+              radial-gradient(ellipse 60% 70% at 30% 40%, color-mix(in srgb, var(--slyds-accent3) 16%, transparent), transparent 70%),
+              var(--slyds-title-bg); }
+.slide.title-slide { justify-content: center; align-items: center; overflow: hidden; }
+.title-split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center; width: 100%; max-width: 1150px; }
+.title-split .title-wrap { text-align: left; }
+.title-wrap { position: relative; z-index: 1; max-width: 1000px; }
+.slide.title-slide h1 { font-size: 5.6em; line-height: 1; margin: 0 0 30px; letter-spacing: -0.02em; }
+.title-slide .accent { color: var(--slyds-accent3); }
+.slide.title-slide p[data-slot="subtitle"] { font-size: 1.5em; line-height: 1.35; padding-top: 24px; border-top: 2px solid rgba(255,255,255,.25); }
+.dag-art { width: 100%; max-height: 70vh; color: var(--slyds-title-fg); }
+.sec-art { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--slyds-title-fg); opacity: .25; pointer-events: none; }
+.slide.section-slide { position: relative; overflow: hidden; }
+.section-slide .title-wrap { position: relative; z-index: 1; }
+.slide.section-slide h1 { font-size: 4.6em; line-height: 1.05; margin: 0 0 24px; letter-spacing: -0.02em; }
+.slide.section-slide p[data-slot="subtitle"] { font-size: 1.6em; font-style: italic; opacity: .9; }
+
+/* Slide 2: cold open. */
+.cold { text-align: center; margin-top: 14vh; }
+.slide .cold p { font-size: 2.4em; font-weight: 700; line-height: 1.25; margin: 0.4em 0; }
+.slide .cold p.big { color: var(--slyds-accent1); }
+.slide .cold p.small { font-size: 1.3em; font-weight: 500; opacity: .8; }
+
+/* Terminal and code blocks. */
+.term { text-align: left; background: #1e2430; color: #d8dee9; border-radius: var(--slyds-radius); padding: 16px 22px; font-family: var(--slyds-code-font); font-size: 0.78em; line-height: 1.45; white-space: pre; overflow: hidden; }
+.term .c { color: #8fbcbb; }
+.term .w { color: #ebcb8b; font-weight: 700; }
+.term .dim { color: #7b8699; }
+.term .ok { color: #a3be8c; }
+.term .bad { color: #bf616a; }
+.split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; align-items: start; text-align: left; }
+.split.even { grid-template-columns: 1fr 1fr; }
+.slide .side p, .slide .side li { font-size: 1em; }
+
+/* Numbered steps (slide 4) and the three commands (slide 7). */
+.hops { text-align: left; font-size: 1.1em; counter-reset: hop; list-style: none; padding: 0; }
+.hops li { counter-increment: hop; margin-bottom: 10px; padding-left: 46px; position: relative; }
+.hops li::before { content: counter(hop); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%; background: var(--slyds-bg-highlight); color: var(--slyds-accent1); font-weight: 800; text-align: center; line-height: 32px; }
+.hops li.again::before { content: "↻"; }
+.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 12px; align-items: stretch; text-align: left; }
+.flow-step { background: var(--slyds-bg-secondary); border: 2px solid var(--slyds-divider); border-radius: var(--slyds-radius); padding: 16px 18px; }
+.flow-step.you { border-color: var(--slyds-accent3); }
+.flow-step h3 { margin: 0 0 8px; }
+.flow-step code { font-size: 0.85em; }
+.slide .flow-step p { font-size: 0.95em; margin: 6px 0 0; }
+.flow-arrow { align-self: center; font-size: 2em; opacity: .5; }
+
+/* Cards: landscape (slide 5), caught (13), war stories (14). */
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; text-align: left; }
+.cards.three { grid-template-columns: repeat(3, 1fr); }
+.card { background: var(--slyds-bg-secondary); border: 2px solid var(--slyds-divider); border-radius: var(--slyds-radius); padding: 14px 18px; }
+.card h3 { margin: 0 0 6px; }
+.slide .card p { font-size: 0.95em; margin: 4px 0; }
+.card .fix { color: #2e8b57; font-weight: 600; }
+.card.gap { border-color: var(--slyds-accent3); background: color-mix(in srgb, var(--slyds-accent3) 12%, var(--slyds-bg-secondary)); }
+.card.red { border-color: #c0392b; }
+
+/* Tables: refusals (11), comparison (17). */
+.slide table.grid { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85em; }
+.grid th, .grid td { padding: 7px 10px; border-bottom: 1px solid var(--slyds-divider); vertical-align: top; }
+.grid th { color: var(--slyds-accent1); }
+.grid td.us, .grid th.us { background: color-mix(in srgb, var(--slyds-accent3) 12%, transparent); font-weight: 600; }
+
+/* Numbers (slide 16). */
+.dash { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.dash-tile { border-radius: var(--slyds-radius); padding: 20px; text-align: center; background: var(--slyds-bg-secondary); border: 2px solid var(--slyds-divider); }
+.slide .dash-num { display: block; font-size: 2.6em; font-weight: 800; color: var(--slyds-accent1); }
+.dash-lbl { display: block; margin-top: 4px; }
+
+/* Cycle diagram (slide 10). */
+.cycle svg { width: 100%; max-height: 46vh; }
+.cycle text { font-family: var(--slyds-font, inherit); }
+
+.sources { text-align: left; font-size: 0.85em; }
+.slide ul.sources li { margin-bottom: 6px; }
+.big-list { text-align: left; font-size: 1.05em; }
+.big-list li { margin-bottom: 10px; }

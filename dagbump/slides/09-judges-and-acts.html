@@ -1,0 +1,36 @@
+<div class="slide" data-layout="two-col">
+  <h1 data-slot="title">The agent judges. The tool acts.</h1>
+  <div class="layout-two-col">
+    <div class="col" data-slot="left">
+      <h3>The agent</h3>
+      <ul>
+        <li>Reads commits and runs <code>git show</code></li>
+        <li>Picks patch, minor or major</li>
+        <li>Writes the release notes</li>
+        <li>Runs in plan mode: it can read, it can't edit</li>
+      </ul>
+    </div>
+    <div class="col" data-slot="right">
+      <h3>dagbump</h3>
+      <ul>
+        <li><code>go mod edit</code>, <code>pnpm add</code>, tidy</li>
+        <li>Builds before any tag</li>
+        <li>Tags, pushes, creates the GitHub release</li>
+        <li>Waits for npm and the Go proxy</li>
+        <li>Refuses unsafe states</li>
+      </ul>
+    </div>
+  </div>
+  <div data-slot="floater" class="slide-floater"><span class="footnote">Every step that changes something outside the laptop runs in Go code, never in a prompt.</span></div>
+  <div class="speaker-notes">
+    <ul>
+      <li>This split is the design decision I care most about.</li>
+      <li>An LLM is good at reading forty commits and saying this is a minor release, and here's why. It's bad at remembering to wait for the proxy.</li>
+      <li>So the agent gets the plan file's context for one unit as JSON. It runs in plan mode. It can read the repo and run git show. It can't edit, tag or push.</li>
+      <li>dagbump does every step with a side effect. Those steps are ordinary Go code with tests.</li>
+      <li><i style="color:#6cc9b9">Contrast.</i> The version-bump skill from earlier puts the whole job in the prompt. Here the prompt only writes text into a file I review.</li>
+      <li>One rule from my own cascade: more than ten counted commits asks for at least a minor bump. Dependency bumps and docs commits don't count.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> Next, a story about the graph itself.</li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="slide" data-layout="content">
+  <h1 data-slot="title">Next</h1>
+  <div data-slot="body">
+    <ul class="big-list">
+      <li><b>Tests before the tag without PR mode:</b> run the repo's check after npm updates too (<a href="https://github.com/panyam/devloop/issues/25">issue 25</a>)</li>
+      <li><b>Security-driven cascades:</b> seed a plan from a govulncheck or OSV finding in a base library (<a href="https://github.com/panyam/devloop/issues/41">issue 41</a>)</li>
+      <li><b>Teams:</b> shared presets, a GitHub App instead of a personal token, private registries and proxies (<a href="https://github.com/panyam/devloop/issues/38">38</a>, <a href="https://github.com/panyam/devloop/issues/42">42</a>)</li>
+      <li><b>Release windows:</b> concurrency limits and freezes (<a href="https://github.com/panyam/devloop/issues/40">issue 40</a>)</li>
+    </ul>
+  </div>
+  <div data-slot="floater" class="slide-floater"></div>
+  <div class="speaker-notes">
+    <ul>
+      <li>PR mode and the status report shipped in v0.3.0, the day after the run. So the list got shorter.</li>
+      <li>Tests before the tag is still first, for repos that don't use PR mode. A build check catches signatures. Tests catch behaviour. Today the repo's own check runs before the npm updates, so it never sees them.</li>
+      <li>A vulnerability in a base library is the most urgent cascade there is. The plan could start from the scanner's finding.</li>
+      <li>For a team, the gaps are presets, a GitHub App identity, and private registries and Go proxies.</li>
+      <li>And a company wants release windows: no cascades on Friday afternoon, and a cap on how many run at once.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> To wrap up.</li>
+    </ul>
+  </div>
+</div>

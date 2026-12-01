@@ -1,0 +1,40 @@
+<div class="slide" data-layout="content">
+  <h1 data-slot="title">The graph</h1>
+  <div data-slot="body">
+    <div class="split">
+<div class="term"><span class="c">$ dagbump graph</span>
+<span class="w">wave 1</span>
+  gocurrent              v0.1.4
+  goutils                v0.1.16
+  tsutils                v1.0.0
+<span class="w">wave 2</span>
+  servicekit             v0.2.8    <span class="dim">&lt;- gocurrent, goutils</span>
+  templar                v0.1.4    <span class="dim">&lt;- goutils</span>
+  tlex                   v1.2.2    <span class="dim">&lt;- tsutils</span>
+<span class="w">wave 3</span>
+  s3gen                  v0.1.9    <span class="dim">&lt;- servicekit, templar, ...</span>
+  galore                 v1.1.1    <span class="dim">&lt;- tlex, tsutils</span>
+<span class="w">wave 4</span>
+  oneauth                v0.3.26   <span class="dim">&lt;- goapplib/dsmigrate, ...</span>
+<span class="dim">... 10 waves, 34 units</span></div>
+      <div class="side">
+        <ul>
+          <li>Edges come from each repo's <code>go.mod</code> and <code>package.json</code>.</li>
+          <li>Go modules and npm packages sit in one graph.</li>
+          <li>A manifest lists the local clones. It holds no edges.</li>
+          <li>Each wave depends only on earlier waves.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div data-slot="floater" class="slide-floater"></div>
+  <div class="speaker-notes">
+    <ul>
+      <li>dagbump reads every go.mod and package.json in the clones I list. It builds the edges from those files. Nobody maintains a dependency list by hand.</li>
+      <li>Go and npm live in the same graph. tlex is a TypeScript lexer. galore depends on it, and Go apps embed both.</li>
+      <li>Waves come from a topological sort. Everything in wave 2 depends only on wave 1, so a wave's repos can release in any order.</li>
+      <li><i style="color:#6cc9b9">If asked:</i> the manifest is a YAML list of clone paths in my dotfiles. dagbump discover builds it by scanning folders.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> So what does it take to release this by hand?</li>
+    </ul>
+  </div>
+</div>

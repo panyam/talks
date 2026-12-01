@@ -1,0 +1,23 @@
+<div class="slide" data-layout="content">
+  <h1 data-slot="title">Three commands, one file</h1>
+  <div data-slot="body">
+    <div class="flow">
+      <div class="flow-step"><h3>Plan</h3><code>dagbump plan --changed --write</code><p>Which units need a release, in which wave. Each unit's commits, changed folders and dependency updates.</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step you"><h3>Fill</h3><code>dagbump notes --agent '…'</code><p>A bump and release notes for each unit. An agent or a person writes them.</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><h3>Apply</h3><code>dagbump apply --yes</code><p>Update deps, build, tag, push, publish. Wave by wave, with status written back.</p></div>
+    </div>
+    <p class="lead">All three steps read and write <code>dagbump.plan</code>. You can open it, edit it, diff it and rerun it.</p>
+  </div>
+  <div data-slot="floater" class="slide-floater"></div>
+  <div class="speaker-notes">
+    <ul>
+      <li>Plan looks at every repo with commits since its last tag, and everything downstream. It writes one file.</li>
+      <li>Fill is the only step that needs judgment. It decides patch, minor or major, and it writes the notes. I usually hand that to an agent.</li>
+      <li>Apply does the rest. It runs wave by wave. After each unit it writes the status back into the same file.</li>
+      <li>Because everything runs through a file, I can read the plan before anything happens. I can also rerun it after a failure.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> Here's what one unit in that file looks like.</li>
+    </ul>
+  </div>
+</div>

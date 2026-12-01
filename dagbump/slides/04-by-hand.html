@@ -1,0 +1,25 @@
+<div class="slide" data-layout="content">
+  <h1 data-slot="title">The cascade by hand</h1>
+  <div data-slot="body">
+    <ol class="hops">
+      <li>Tag gocurrent and push the tag.</li>
+      <li>Wait for proxy.golang.org to serve it.</li>
+      <li>In servicekit, run go get, go mod tidy, build and test.</li>
+      <li>Write notes. Tag, push, create the GitHub release.</li>
+      <li>Wait for CI to publish the npm client.</li>
+      <li class="again step">Repeat for every repo above it, in the right order.</li>
+    </ol>
+    <p class="quip step">Each hop waits on CI or a registry. Skip one repo and its dependents build against the old version.</p>
+  </div>
+  <script src="steps.js"></script>
+  <div data-slot="floater" class="slide-floater"></div>
+  <div class="speaker-notes">
+    <ul>
+      <li>This is one hop, for one repo.</li>
+      <li>Steps two and five wait on systems I don't control. The Go proxy has to fetch the tag. npm has to receive the package from CI.</li>
+      <li><i style="color:#6cc9b9">Click.</i> Then I repeat it for every repo above. I have to get the order right, and I have to remember every repo.</li>
+      <li><i style="color:#6cc9b9">Click.</i> If I skip one, its dependents keep building against the old version. Nothing tells me.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> Surely somebody has built this already. Let's look.</li>
+    </ul>
+  </div>
+</div>

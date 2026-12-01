@@ -1,0 +1,28 @@
+<div class="slide" data-layout="content">
+  <h1 data-slot="title">The run fixed the tool</h1>
+  <div data-slot="body">
+    <ol class="hops">
+      <li><b>During the run:</b> the cascade hits a gap. Skip the unit, note it, keep going.</li>
+      <li><b>After the run:</b> one issue lists the gaps (<a href="https://github.com/panyam/devloop/issues/27">devloop 27</a>).</li>
+      <li><b>By lunch:</b> PRs 26, 28, 31, 33 and 35 merge, and dagbump v0.2.0 ships.</li>
+    </ol>
+    <ul class="big-list">
+      <li class="step">Waits for the Go proxy, as it already waited for npm</li>
+      <li class="step"><code>plan --carry</code> keeps notes when a repo moves</li>
+      <li class="step">A skipped unit counts as at its current tag</li>
+      <li class="step"><code>version_files</code> takes a JSON key, like <code>SiteMetadata.json:version</code></li>
+      <li class="step"><code>dagbump status</code> reports what needs attention</li>
+    </ul>
+  </div>
+  <script src="steps.js"></script>
+  <div data-slot="floater" class="slide-floater"></div>
+  <div class="speaker-notes">
+    <ul>
+      <li>When the cascade hit a gap, I didn't stop to fix dagbump in the middle. I skipped the unit, wrote it down and kept releasing.</li>
+      <li>At the end, all the gaps went into one issue. The fixes merged the same day, and dagbump 0.2.0 went out by lunchtime.</li>
+      <li><i style="color:#6cc9b9">Click through the five.</i> Wait for the proxy. Carry notes across a rewritten plan. Count skipped units as done. Version strings inside JSON files. And a status command.</li>
+      <li>A real run against real repos found these. My unit tests didn't.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> Here's the whole run in numbers.</li>
+    </ul>
+  </div>
+</div>

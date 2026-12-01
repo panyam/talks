@@ -1,0 +1,24 @@
+<div class="slide" data-layout="content">
+  <h1 data-slot="title">The ecosystems in between</h1>
+  <div data-slot="body">
+    <div class="cards">
+      <div class="card"><h3>proxy.golang.org</h3><p>A dependent asked for a tag before the proxy had it. The proxy cached the 404 for hours, and CI went red downstream.</p><p class="fix">dagbump now waits until the proxy serves each tag, one module at a time.</p></div>
+      <div class="card"><h3>npm 12</h3><p><code>npm pack --json</code> changed from an array to an object. tlex's publish check broke.</p><p class="fix">tlex v1.2.2 reads both shapes.</p></div>
+      <div class="card"><h3>pnpm workspaces</h3><p><code>pnpm add</code> at a workspace root fails without <code>-w</code>. notation's update stopped.</p><p class="fix">dagbump passes <code>-w</code> there.</p></div>
+      <div class="card"><h3>go build</h3><p>In mcpkit, <code>go build ./...</code> wrote a binary named <code>skills</code>. A folder had that name.</p><p class="fix">The check builds to <code>/dev/null</code>.</p></div>
+    </div>
+  </div>
+  <div data-slot="floater" class="slide-floater"></div>
+  <div class="speaker-notes">
+    <ul>
+      <li>None of these four came from my own code.</li>
+      <li>The proxy one hurt the most, twice. A dependent fetched servicekit 0.2.8 seconds after I pushed the tag. The proxy hadn't seen it yet, so it cached a 404. mcpkit and massrelay CI failed for hours. The checksum database already had the hash.</li>
+      <li>Then the wait itself caused the second one. It asked for all 11 oneauth modules at once, and tag CI did the same. The proxy fetched the repo from GitHub about 20 times in a few seconds. GitHub refused one, and the proxy cached that failure for that module for hours. Since v0.3.0, dagbump asks for one module at a time and creates the GitHub release after the wait (issue 47).</li>
+      <li>npm 12 shipped while I was releasing. It changed the shape of npm pack's JSON output, and tlex's publish check parsed the old shape.</li>
+      <li>pnpm refuses an add at a workspace root unless you pass -w.</li>
+      <li>And go build in a module with one main package writes a binary into the current folder. mcpkit has a folder with the same name.</li>
+      <li><i style="color:#6cc9b9">Aside if time.</i> Two npm publishes also failed because a CAPABILITIES.md file held a stale version. We deleted the file.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> Every one of these turned into a fix the same day.</li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="slide" data-layout="blank">
+  <div data-slot="body">
+    <div class="cold">
+      <p>I fixed a log line in gocurrent.</p>
+      <p class="big step">Then I released 23 versions across 18 repos.</p>
+      <p class="small step">108 git tags, three apps updated, one dependency cycle broken.</p>
+    </div>
+  </div>
+  <script src="steps.js"></script>
+  <div class="speaker-notes">
+    <ul>
+      <li>gocurrent is a small concurrency library. Its Writer, Reader and FanIn types logged a line every time a WebSocket closed. Version 0.1.4 stopped that.</li>
+      <li><i style="color:#6cc9b9">Click.</i> servicekit uses gocurrent, so servicekit needs a release to pick up the fix. mcpkit uses servicekit. agni uses mcpkit. And so on up the graph.</li>
+      <li><i style="color:#6cc9b9">Click.</i> In the end one session released 23 versions across 18 repos, and it pushed 108 tags. Some repos tag every Go module separately. mcpkit alone has 25.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> Here's the graph dagbump sees.</li>
+    </ul>
+  </div>
+</div>

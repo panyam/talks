@@ -1,0 +1,36 @@
+<div class="slide" data-layout="content">
+  <h1 data-slot="title">Demo</h1>
+  <div data-slot="body">
+    <div class="split">
+<div class="term"><span class="c">$ dagbump graph</span>                <span class="dim"># 5 fixture repos</span>
+<span class="c">$ dagbump plan base --write</span>
+<span class="c">$ dagbump notes --agent 'claude -p ...'</span>
+<span class="c">$ dagbump apply</span>                <span class="dim"># the table</span>
+<span class="c">$ git -C repos/mid commit --allow-empty -m tweak</span>
+<span class="c">$ dagbump apply --yes</span>          <span class="bad"># base, then refuses mid</span>
+<span class="c">$ dagbump plan base --write --carry dagbump.plan</span>
+<span class="c">$ dagbump apply --yes</span>          <span class="ok"># waves 1 to 3</span></div>
+      <div class="side">
+        <ul>
+          <li>Five throwaway repos: Go and npm</li>
+          <li>A local Go proxy and a Verdaccio npm registry</li>
+          <li>Nothing touches GitHub or the public registries</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div data-slot="floater" class="slide-floater"></div>
+  <div class="speaker-notes">
+    <ul>
+      <li><i style="color:#6cc9b9">Switch to the terminal. Fixture repos live under /tmp/dagbump-demo. Run demo/setup.sh before the talk.</i></li>
+      <li>First the graph. Five repos, three waves.</li>
+      <li>Plan from the base library. Then the agent fills the notes, about fifteen seconds. Show one unit's notes in the file.</li>
+      <li>apply with no flags prints the table. This is the one approval.</li>
+      <li><i style="color:#6cc9b9">Make a commit in mid.</i> Now mid has a commit the plan didn't see. apply releases base in wave 1, then refuses mid.</li>
+      <li>Rewrite the plan with --carry. mid and uikit keep their notes. base is already done, so it shows as done.</li>
+      <li>Apply again. mid and uikit release, @demo/uikit goes to the local registry, and app moves to the new base and mid.</li>
+      <li><i style="color:#6cc9b9">If the demo breaks:</i> show the real plan file from November 30 instead.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> Everything so far keeps the releases in order. Next: do the new versions work?</li>
+    </ul>
+  </div>
+</div>

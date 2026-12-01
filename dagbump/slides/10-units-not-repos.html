@@ -1,0 +1,43 @@
+<div class="slide" data-layout="content">
+  <h1 data-slot="title">Units, not repos</h1>
+  <div data-slot="body">
+    <div class="split even cycle">
+      <div>
+        <svg viewBox="0 0 420 300" role="img" aria-label="Before: goapplib and oneauth point at each other, a cycle. After: dsmigrate is its own unit; oneauth needs dsmigrate and goapplib needs oneauth.">
+          <text x="105" y="22" font-size="17" text-anchor="middle" fill="currentColor" style="fill:currentColor" font-weight="700">Before</text>
+          <rect x="45" y="50" width="120" height="40" rx="20" fill="none" stroke="#c0392b" stroke-width="2.5"/><text x="105" y="76" font-size="15" text-anchor="middle" fill="currentColor" style="fill:currentColor" font-family="monospace">goapplib</text>
+          <rect x="45" y="200" width="120" height="40" rx="20" fill="none" stroke="#c0392b" stroke-width="2.5"/><text x="105" y="226" font-size="15" text-anchor="middle" fill="currentColor" style="fill:currentColor" font-family="monospace">oneauth</text>
+          <path d="M85 195 L85 95" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arr-r)"/>
+          <path d="M125 95 L125 195" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arr-r)"/>
+          <text x="105" y="275" font-size="13" text-anchor="middle" fill="#c0392b" style="fill:#c0392b">cycle: no order exists</text>
+          <text x="315" y="22" font-size="17" text-anchor="middle" fill="currentColor" style="fill:currentColor" font-weight="700">After</text>
+          <rect x="255" y="40" width="120" height="40" rx="20" fill="none" stroke="#2e8b57" stroke-width="2.5"/><text x="315" y="66" font-size="15" text-anchor="middle" fill="currentColor" style="fill:currentColor" font-family="monospace">goapplib</text>
+          <rect x="255" y="130" width="120" height="40" rx="20" fill="none" stroke="#2e8b57" stroke-width="2.5"/><text x="315" y="156" font-size="15" text-anchor="middle" fill="currentColor" style="fill:currentColor" font-family="monospace">oneauth</text>
+          <rect x="255" y="220" width="120" height="40" rx="20" fill="none" stroke="#2e8b57" stroke-width="2.5"/><text x="315" y="246" font-size="15" text-anchor="middle" fill="currentColor" style="fill:currentColor" font-family="monospace">dsmigrate</text>
+          <path d="M315 125 L315 85" stroke="#2e8b57" stroke-width="2.5" marker-end="url(#arr-g)"/>
+          <path d="M315 215 L315 175" stroke="#2e8b57" stroke-width="2.5" marker-end="url(#arr-g)"/>
+          <defs><marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c0392b"/></marker><marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e8b57"/></marker></defs>
+        </svg>
+        <p class="quip" style="text-align:center">Arrows point from a dependency to its user.</p>
+      </div>
+<div class="term"><span class="c"># goapplib/.dagbump.yaml</span>
+units:
+  - modules: [., storage, ...]
+    npm: [tsappkit, tsappkit-dock,
+          tsappkit-solid]
+    version_files: [VERSION]
+  <span class="w">- name: dsmigrate
+    modules: [dsmigrate]</span></div>
+    </div>
+  </div>
+  <div data-slot="floater" class="slide-floater"></div>
+  <div class="speaker-notes">
+    <ul>
+      <li>Partway through planning, dagbump found a cycle. goapplib needs oneauth. oneauth needs dsmigrate, and dsmigrate is a module inside goapplib.</li>
+      <li>With goapplib as one release unit, no order exists. goapplib has to go before oneauth and after it.</li>
+      <li>The fix took four lines of config. dsmigrate becomes its own unit with its own version line. Now dsmigrate releases first, then oneauth, then goapplib.</li>
+      <li>A unit is a set of Go modules and npm packages that share a version. A repo can hold several units.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> The graph is right now. Next, the things apply refuses to do.</li>
+    </ul>
+  </div>
+</div>

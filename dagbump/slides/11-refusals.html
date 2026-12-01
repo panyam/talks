@@ -1,0 +1,23 @@
+<div class="slide" data-layout="content">
+  <h1 data-slot="title">What apply refuses</h1>
+  <div data-slot="body">
+    <table class="grid">
+      <tr><th>Situation</th><th>apply does</th><th>Why</th></tr>
+      <tr><td>The repo has commits the plan didn't see</td><td>Refuses the unit</td><td>The notes describe a different change set</td></tr>
+      <tr><td>Uncommitted changes, or off the default branch</td><td>Refuses the unit</td><td>The tag would miss work you can see</td></tr>
+      <tr><td>A unit fails partway</td><td>Stops. A rerun skips done units</td><td>Later waves need this one's tag</td></tr>
+      <tr><td>A local <code>replace</code> or <code>link:</code></td><td>Warns in the plan</td><td>The build check used the local clone</td></tr>
+      <tr><td>A repo moved during the run</td><td><code>plan --write --carry old.plan</code></td><td>Keeps notes for units whose commits only grew</td></tr>
+    </table>
+  </div>
+  <div data-slot="floater" class="slide-floater"></div>
+  <div class="speaker-notes">
+    <ul>
+      <li>Five repos got new commits during my run. Some were mine, some came from other sessions.</li>
+      <li>Each time, apply refused that unit. Its notes described a commit set that no longer matched.</li>
+      <li>A failure stops the run. Later waves depend on that unit's tag, so continuing would build on nothing. A rerun skips everything already marked done.</li>
+      <li>The last row came out of this run. I carried notes over to the new plan with a throwaway script, and the script had a bug. Now the tool does it with --carry.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> Let me show you all of this on a small graph.</li>
+    </ul>
+  </div>
+</div>

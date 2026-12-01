@@ -1,0 +1,24 @@
+<div class="slide" data-layout="content">
+  <h1 data-slot="title">What already exists</h1>
+  <div data-slot="body">
+    <div class="cards">
+      <div class="card"><h3>Version bumpers</h3><p>bump2version, the version-bump agent skill.</p><p>Edit version strings, commit and tag. One repo at a time.</p></div>
+      <div class="card"><h3>Monorepo release tools</h3><p>changesets, release-please, semantic-release, Nx release.</p><p>Know the graph, but only inside one repo.</p></div>
+      <div class="card"><h3>Dependency bots</h3><p>Renovate, Dependabot.</p><p>Open a PR after a release lands. They never cut the release.</p></div>
+      <div class="card gap step"><h3>The gap</h3><p>Release a graph of separate repos, Go and npm together, in dependency order.</p></div>
+    </div>
+  </div>
+  <script src="steps.js"></script>
+  <div data-slot="floater" class="slide-floater"><span class="src"><a href="https://dev.to/wiseai/i-built-a-version-bump-tool-in-rust-that-is-10000x-faster-than-its-python-counterparts-i6b">bump2version</a> · <a href="https://mcpmarket.com/tools/skills/version-bump-2">version-bump skill</a> · <a href="https://github.com/renovatebot/renovate">Renovate</a></span></div>
+  <div class="speaker-notes">
+    <ul>
+      <li>Version bumpers rewrite version strings, commit and tag. The Rust bump2version advertises ten thousand times faster than the Python one.</li>
+      <li><i style="color:#6cc9b9">Optional aside.</i> That number compares an in-process call against a Python CLI started as a subprocess. CLI to CLI it's about forty times faster. In a cascade, rewriting version strings takes no measurable time. The waiting happens in CI and registries.</li>
+      <li>The version-bump agent skill reads conventional commits and picks the bump. It works on one project.</li>
+      <li>Monorepo tools like changesets and release-please know a graph, but only the graph inside one repo.</li>
+      <li>Renovate and Dependabot react after a release exists. They open a PR in the consumer. Somebody still has to release the library.</li>
+      <li><i style="color:#6cc9b9">Click.</i> Nothing here releases a graph of separate repos in order.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> So here's how dagbump does it.</li>
+    </ul>
+  </div>
+</div>

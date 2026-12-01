@@ -1,0 +1,43 @@
+<div class="slide" data-layout="content">
+  <h1 data-slot="title">One unit in dagbump.plan</h1>
+  <div data-slot="body">
+    <div class="split">
+<div class="term">  - unit: servicekit
+    wave: 1
+    action: release
+    head: <span class="dim">3c1e0a2f9b41</span>
+    updates:
+      - 'go.mod: gocurrent v0.1.1 -> v0.1.4'
+      - 'go.mod: goutils v0.1.8 -> v0.1.16'
+    commits: <span class="dim">[...]</span>
+    <span class="w">bump: patch</span>
+    <span class="w">notes: |</span>
+      gocurrent v0.1.4 stops Writer, Reader and
+      FanIn from logging on routine stops, so
+      closing a WebSocket no longer writes
+      lifecycle lines to the log.
+    status: <span class="ok">done</span>
+    released: v0.2.7</div>
+      <div class="side">
+        <ul>
+          <li><b>plan</b> writes the facts: wave, head, updates, commits.</li>
+          <li><b>You or the agent</b> fill in <code>bump</code> and <code>notes</code>.</li>
+          <li><b>apply</b> writes <code>status</code>, <code>released</code> and <code>tags</code>.</li>
+          <li><code>head</code> pins the commit the notes describe.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div data-slot="floater" class="slide-floater"></div>
+  <div class="speaker-notes">
+    <ul>
+      <li>Each unit has three kinds of fields.</li>
+      <li>Plan writes the facts. The wave, the commit it planned against, the dependency moves and the commits.</li>
+      <li><i style="color:#6cc9b9">Point at the yellow lines.</i> These two are the judgment. Bump and notes.</li>
+      <li>Apply writes the outcome. Status, the released version and the tags.</li>
+      <li>head matters later. If the repo moves after the plan, the notes no longer describe the release, and apply refuses.</li>
+      <li><i style="color:#6cc9b9">If asked:</i> the head hash on the slide is a placeholder. The rest comes from the real servicekit v0.2.7 entry.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> So who fills in those two fields?</li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="slide" data-layout="content">
+  <h1 data-slot="title">What the build check caught</h1>
+  <div data-slot="body">
+    <div class="cards">
+      <div class="card red"><h3>oneauth</h3><p>dsmigrate changed <code>Load(kind, …)</code> to <code>Load(key, …)</code>.</p><p class="fix">Two-line fix in <code>stores/gae/schema.go</code>, then v0.3.26.</p></div>
+      <div class="card red"><h3>excaliframe</h3><p>templar changed how a loader gets its folder.</p><p class="fix">Now <code>NewFileSystemLoader(LocalFolder(…))</code>.</p></div>
+      <div class="card red"><h3>leetcoach, lilbattle</h3><p>API changes in two libraries they use.</p><p>Paused. They need ports, not bumps.</p></div>
+      <div class="card"><h3>The order</h3><p>Update deps, then <code>go build</code> or the repo's <code>check:</code> command, then tag.</p><p>Tests before tagging: <a href="https://github.com/panyam/devloop/issues/25">devloop issue 25</a>.</p></div>
+    </div>
+  </div>
+  <div data-slot="floater" class="slide-floater"></div>
+  <div class="speaker-notes">
+    <ul>
+      <li>dagbump moves the dependencies first. Then it builds. Only then does it tag.</li>
+      <li>In oneauth the build failed. dsmigrate's Load method took a key instead of a kind. The fix was two lines, and oneauth went out as 0.3.26.</li>
+      <li>excaliframe broke on a templar API change. Same pattern.</li>
+      <li>Two apps needed real porting work. Those are paused. They shouldn't get a version bump that hides a broken build.</li>
+      <li>A build catches signature changes. It doesn't catch behaviour changes. After the run I checked CI on every repo I touched, and running tests before the tag is the next issue.</li>
+      <li><i style="color:#6cc9b9">Transition:</i> Some failures had nothing to do with my code.</li>
+    </ul>
+  </div>
+</div>
