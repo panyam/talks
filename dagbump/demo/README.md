@@ -40,8 +40,8 @@ dagbump apply --yes              # mid, uikit, then app
 `GOPRIVATE` so a fresh tag skips the public proxy. `GONOPROXY=none` keeps the local proxy in use
 for those modules anyway.
 
-`web` doesn't take part yet. Its package.json is private, and a private package's npm edge
-doesn't pull an app into a plan ([devloop issue 49](https://github.com/panyam/devloop/issues/49)).
+`web` joins wave 3 as an update. Its package.json is private. This needs a dagbump built after
+[devloop PR 50](https://github.com/panyam/devloop/pull/50), and v0.3.0 is too old.
 
 ## Afterwards
 
